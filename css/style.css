@@ -1,6 +1,6 @@
 :root {
   --background: #000000;
-  --primary-accent: #a871ff5c;
+  --primary-accent: #ffffff66;
   --secondary-accent: #2c2b4b;
   --text-primary: #ffffff;
   --text-secondary: #a9a9c2;
@@ -384,6 +384,7 @@ footer {
   border-radius: 1rem;
   padding: 2rem 2.5rem;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  transition: max-width 0.4s ease;
 }
 
 .admin-header {
@@ -448,39 +449,17 @@ footer {
 }
 
 .admin-container button[type="submit"]:disabled { background-color: var(--secondary-accent); border-color: var(--secondary-accent); cursor: not-allowed; color: var(--text-secondary); }
-
 .upload-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
-
-.admin-container #logoutBtn {
-  background: transparent;
-  border-color: #ff6b6b;
-  color: #ff6b6b;
-  padding: 0.4rem 1rem;
-  border-radius: 50px;
-  width: auto;
-  height: auto;
-  transition: all 0.3s ease;
-}
+.admin-container #logoutBtn { background: transparent; border-color: #ff6b6b; color: #ff6b6b; padding: 0.4rem 1rem; border-radius: 50px; width: auto; height: auto; transition: all 0.3s ease; }
 .admin-container #logoutBtn:hover { background: #ff6b6b; color: var(--text-primary); }
-
 .file-input-wrapper { position: relative; }
 .file-input-wrapper input[type="file"] { position: absolute; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .file-input-label { display: block; padding: 0.8rem 1rem; background: #1A1A1A; border: 1px dashed var(--card-border); border-radius: 0.5rem; text-align: center; color: var(--text-secondary); cursor: pointer; transition: background-color 0.3s, border-color 0.3s; }
 .file-input-wrapper:hover .file-input-label { background-color: #3a3861; border-color: var(--primary-accent); }
-
 .message { text-align: center; margin-top: 1rem; font-weight: 500; display: none; }
 .back-link { display: block; text-align: center; margin-top: 2rem; color: var(--text-secondary); font-size: 0.9rem; transition: color 0.3s; }
 .back-link:hover { color: var(--primary-accent); }
-
-.admin-form select {
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a9a9c2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
-  background-repeat: no-repeat;
-  background-position: right 1rem center;
-  background-size: 1em;
-}
+.admin-form select { -webkit-appearance: none; -moz-appearance: none; appearance: none; background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a9a9c2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right 1rem center; background-size: 1em; }
 
 #manageSection { margin-top: 3rem; border-top: 1px solid var(--card-border); padding-top: 2rem; }
 .project-list { display: flex; flex-direction: column; gap: 1rem; max-height: 400px; overflow-y: auto; padding-right: 10px; }
@@ -498,42 +477,26 @@ footer {
 .loader, .loader-small { border: 3px solid var(--secondary-accent); border-top: 3px solid #FFF; border-radius: 50%; width: 20px; height: 20px; animation: spin 1s linear infinite; }
 .loader-small { width: 30px; height: 30px; margin: 2rem auto; }
 
-/* --- UPDATED: Modal Styles --- */
+/* --- Modal Styles --- */
 .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(5px); display: flex; justify-content: center; align-items: center; z-index: 1000; }
-.modal-content {
-    width: 100%;
-    max-width: 550px;
-    background-color: #060608;
-    border: 1px solid var(--card-border);
-    border-top: 3px solid #ffffff; /* Accent border on top */
-    border-radius: 1rem;
-    padding: 2rem;
-    position: relative;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3), 0 0 20px rgba(255, 255, 255, 0.1);
-    animation: fadeInScaleUp 0.4s ease-out; /* Entrance animation */
-}
+.modal-content { width: 100%; max-width: 550px; background-color: #060608; border: 1px solid var(--card-border); border-top: 3px solid #ffffff; border-radius: 1rem; padding: 2rem; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.3), 0 0 20px rgba(255, 255, 255, 0.1); animation: fadeInScaleUp 0.4s ease-out; }
 .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; border-bottom: 1px solid var(--card-border); padding-bottom: 1rem; }
+.close-btn { background: transparent; border: none; color: var(--text-secondary); font-size: 1.5rem; cursor: pointer; line-height: 1; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; }
+.close-btn:hover { background: var(--card-border); color: var(--text-primary); transform: rotate(90deg); }
 
-.close-btn {
-    background: transparent;
-    border: none;
-    color: var(--text-secondary);
-    font-size: 1.5rem;
-    cursor: pointer;
-    line-height: 1;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.3s ease;
+/* NEW: Specific styles for inputs within the modal */
+.modal-content .admin-form input[type="text"],
+.modal-content .admin-form select {
+    border-left: 3px solid var(--primary-accent);
 }
-.close-btn:hover {
-    background: var(--card-border);
-    color: var(--text-primary);
-    transform: rotate(90deg);
+
+.modal-content .admin-form input[type="text"]:focus,
+.modal-content .admin-form select:focus {
+    border-color: var(--card-border); /* Keep main border consistent on focus */
+    border-left-color: #ffffff; /* Make left border solid white on focus */
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.15); /* Enhance glow */
 }
+
 
 /* --- Responsive Design --- */
 @media (max-width: 1200px) { .side-icon { display: none; } }
@@ -551,6 +514,15 @@ footer {
   .contact-section { padding: 4rem 1rem; }
 }
 
+@media (min-width: 1024px) {
+    .admin-container { max-width: 1200px; }
+    .dashboard-layout { display: flex; gap: 2.5rem; }
+    .dashboard-column { flex: 1; }
+    #uploadSection { flex-basis: 40%; }
+    #manageSection { flex-basis: 60%; margin-top: 0; border-top: none; padding-top: 0; }
+    .project-list { max-height: 65vh; }
+}
+
 /* --- BACKGROUND AND BORDER EFFECTS --- */
 body::before { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 255, 255, 0.1), transparent 70%); z-index: -2; pointer-events: none; }
 .grid-background { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: linear-gradient(to right, rgba(44, 43, 75, 0.4) 1px, transparent 1px), linear-gradient(to bottom, rgba(44, 43, 75, 0.4) 1px, transparent 1px); background-size: 4rem 4rem; z-index: -1; pointer-events: none; transform-origin: center center; }
@@ -563,7 +535,4 @@ body::before { content: ''; position: fixed; top: 0; left: 0; width: 100%; heigh
 /* --- KEYFRAME ANIMATIONS --- */
 @keyframes rotate-section-border { from { --angle: 0deg; } to { --angle: 360deg; } }
 @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-@keyframes fadeInScaleUp {
-    from { opacity: 0; transform: scale(0.95); }
-    to { opacity: 1; transform: scale(1); }
-}
+@keyframes fadeInScaleUp { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } } 
